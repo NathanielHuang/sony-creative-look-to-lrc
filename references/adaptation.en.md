@@ -38,7 +38,7 @@ python3 scripts/assemble.py --adapter "/project/adapter" --samples "/project/sam
 python3 "/project/installer/install.py" --dry-run
 ```
 
-Quit Lightroom Classic before running the installer. Reopen it and check that the plug-in is enabled in Plug-in Manager. The plug-in checks for imports every five seconds and automatically handles new ARWs still using an Adobe default profile. For existing photos, use **Library → Plug-in Extras** and choose **应用到选中照片** (Apply to Selected Photos) or **创建外观虚拟副本** (Create Virtual Copies with Look).
+Quit Lightroom Classic before running the installer. Reopen it and check that the plug-in is enabled in Plug-in Manager. The plug-in checks new ARWs every five seconds with either Camera Settings or Adobe Default. It applies a look only when the original matches a registered recipe. For existing photos, use **Library → Plug-in Extras** and choose **应用到选中照片** (Apply to Selected Photos) or **创建外观虚拟副本** (Create Virtual Copies with Look).
 
 ## Write XMP before import
 

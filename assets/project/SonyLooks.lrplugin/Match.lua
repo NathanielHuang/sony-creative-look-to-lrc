@@ -34,27 +34,30 @@ T.startAsyncTask(function()
   -- Create virtual copies from the current edits. Originals and their sidecars stay intact.
   catalog:setSelectedPhotos(eligible[1],eligible)
   local copies=catalog:createVirtualCopies('SonyLooks creator look')
+  local copyNames={}
   catalog:withWriteAccessDo('SonyLooks creator looks on virtual copies',function()
    for _,p in ipairs(copies) do
     local path=p:getRawMetadata('path');local r=specs[path]
+    r.before=p:getDevelopSettings()
+    copyNames[p]=p:getRawMetadata('copyName')
     p:applyDevelopSettings(r.settings,'SonyLooks '..r.name)
-    p:setRawMetadata('copyName',r.name)
    end
   end)
   T.sleep(1)
   local passed=0
-  for _,p in ipairs(copies) do
-   local path=p:getRawMetadata('path');local r=specs[path];local got=p:getDevelopSettings()
-   local digest=got.Look and got.Look.Parameters and got.Look.Parameters.RGBTable
-   r.original_unchanged=U.json(before[path])==U.json(byPath[path]:getDevelopSettings())
-   r.before=before[path];r.after=got
-   if digest==r.settings.Look.Parameters.RGBTable and r.original_unchanged then
-    r.status='applied_to_virtual_copy';passed=passed+1
-   else
-    catalog:withWriteAccessDo('Restore unrenderable SonyLooks virtual copy',function()p:applyDevelopSettings(before[path],'Restore original settings')end)
-    r.status='table_not_registered';r.reason='RGBTable unavailable in LRC; copy restored. Load complete XMP or restart after profile installation.'
+  catalog:withWriteAccessDo('Verify SonyLooks virtual copies',function()
+   for _,p in ipairs(copies) do
+    local path=p:getRawMetadata('path');local r=specs[path]
+    r.original_unchanged=U.json(before[path])==U.json(byPath[path]:getDevelopSettings())
+    r.status,r.after=U.verifyProfile(p,r.before,r.settings)
+    if r.status=='applied' then
+     if p:getRawMetadata('copyName')==copyNames[p] then p:setRawMetadata('copyName',r.name) end
+     r.status='applied_to_virtual_copy';passed=passed+1
+    elseif r.status=='profile_unavailable' then
+     r.status='table_not_registered';r.reason='Lightroom did not retain the requested profile and RGB table'
+    end
    end
-  end
+  end)
   U.write('plugin-match-'..suffix..'.json',rows)
   D.message('索尼创作者外观','已为'..passed..'张照片创建外观虚拟副本。运行记录：'..U.data..'/reports/plugin-match-'..suffix..'.json','info')
  end)

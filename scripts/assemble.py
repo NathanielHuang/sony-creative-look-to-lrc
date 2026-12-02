@@ -28,7 +28,7 @@ def assemble(adapter,out,samples=None,draft=False):
   s=s.replace("local.sonylooks.creatorlooks",'local.sonylooks.'+a['id'])
   # Names are JSON-quoted strings, also valid Lua string literals for camera labels.
   s=s.replace("LrPluginName='SonyLooks创作者外观'","LrPluginName="+lua('索尼创作者外观 '+a['model']))
-  s=s.replace('minor=3','minor=4');info.write_text(s,encoding='utf-8')
+  info.write_text(s,encoding='utf-8')
   readme='''# 在Lightroom Classic里用索尼创意外观
 
 ## 安装
@@ -37,7 +37,7 @@ def assemble(adapter,out,samples=None,draft=False):
 
 ## 导入和修图
 
-平时照常导入ARW，“修改照片设置”选“无”。新照片还在用Adobe默认配置时，插件会按拍摄设置匹配外观。第一次用时，打开“修改照片”看一下外观名，再导出一张和机内JPEG比较。已装好的外观也可以在配置文件浏览器里按名称选。
+在“首选项→预设→RAW默认值”里选“相机配置”，导入时将“修改照片设置”设为“无”。插件按原片记录识别已登记配方，普通ST照片保留相机配置。第一次用时，打开“修改照片”看一下外观名，再导出一张和机内JPEG比较。已装好的外观也可以在配置文件浏览器里按名称选。
 
 给旧照片匹配外观时，先选中照片，再点“图库 → 增效工具额外信息 → 应用到选中照片”。想保留当前版本，就用同一菜单里的“创建外观虚拟副本”。
 

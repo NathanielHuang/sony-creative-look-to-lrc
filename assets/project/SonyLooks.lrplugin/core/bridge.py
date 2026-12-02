@@ -41,7 +41,7 @@ def match(paths,allow_recipe_profile=True):
      for field in ('SupportsAmount','SupportsMonochrome','SupportsOutputReferred'):look[field]=False
      params={k:v for k,v in params.items() if not k.startswith('Table_')}
      params['ConvertToGrayscale']=False;look['Parameters']=params
-     row.update(status='matched',recipe=key,name=profile['name'],match_mode=mode,capture_signature=sig,profile_signature=profile['signature'],settings={'CameraProfile':profile['base'],'Look':look})
+     row.update(status='matched',recipe=key,capture_style=meta['style'],name=profile['name'],match_mode=mode,capture_signature=sig,profile_signature=profile['signature'],settings={'CameraProfile':profile['base'],'Look':look})
   except Exception as e:row.update(status='error',reason=str(e))
   rows.append(row)
  return rows

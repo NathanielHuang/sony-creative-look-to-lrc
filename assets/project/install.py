@@ -45,6 +45,24 @@ def deploy(target,source,backup):
  finally:
   if temp.exists():shutil.rmtree(temp)
 
+def retained_profiles(dest,profiles):
+ names={(item['name']+'.xmp').casefold() for item in profiles}
+ uuids={item['uuid'].upper() for item in profiles}
+ keep=[]
+ if not dest['profiles'].exists():return keep
+ for p in dest['profiles'].iterdir():
+  if not p.is_file():raise ValueError('Unexpected subfolder in managed profiles: '+str(p))
+  if p.suffix.lower()=='.xmp':
+   try:existing_uuid=profile_settings(p)[0]['UUID'].upper()
+   except Exception:existing_uuid=None
+   if existing_uuid in uuids:continue
+  if p.name.casefold() in names:
+   previous=dest['plugin']/'profiles'/p.name
+   if previous.is_file() and previous.read_bytes()==p.read_bytes():continue
+   raise FileExistsError('已有其他同名配置，请先移动或重命名该文件：'+str(p))
+  keep.append(p)
+ return keep
+
 def install(home=None,adobe=None,dry_run=False):
  if (ROOT/'DRAFT.json').exists():raise ValueError('草稿仅供制作配置。请先验证样本，再组装安装版。')
  dest=locations(home)
@@ -70,6 +88,7 @@ def install(home=None,adobe=None,dry_run=False):
   if tags.get(50708,('',0))[0]!=ADAPTER['dcp_model'] or tags.get(50936,('',0))[0]!=BASE:raise ValueError('Provided DCP identity mismatch')
  elif ADAPTER['base_mode']=='linear_from_adobe':base=build_base(find_adobe_profile(adobe))
  else:raise ValueError('Unknown base mode')
+ keep=retained_profiles(dest,profiles)
  if dry_run:return {k:str(v) for k,v in dest.items()}
  if home is None and lightroom_running():raise RuntimeError('请先完全退出LRC，再运行安装。')
  backup=dest['data']/'安装备份'/(time.strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:6])
@@ -80,15 +99,7 @@ def install(home=None,adobe=None,dry_run=False):
   config={'python':sys.executable,'dataDir':str(dest['data']),'displayName':'索尼创作者外观 '+ADAPTER['model'],'lookNames':'、'.join(x['name'] for x in profiles)}
   (plug/'Config.lua').write_text('return '+lua(config)+'\n',encoding='utf-8')
   colors.mkdir();dcp.mkdir()
-  ids={x['uuid'] for x in profiles}
-  if dest['profiles'].exists():
-   for p in dest['profiles'].iterdir():
-    if not p.is_file():raise ValueError('Unexpected subfolder in managed profiles: '+str(p))
-    known=False
-    if p.suffix.lower()=='.xmp':
-     try:known=profile_settings(p)[0]['UUID'] in ids
-     except Exception:pass
-    if not known:shutil.copy2(p,colors/p.name)
+  for p in keep:shutil.copy2(p,colors/p.name)
   for item in profiles:shutil.copy2(SOURCE/item['file'],colors/(item['name']+'.xmp'))
   if dest['base'].exists():shutil.copytree(dest['base'],dcp,dirs_exist_ok=True)
   (dcp/(BASE+'.dcp')).write_bytes(base)
@@ -103,7 +114,7 @@ def install(home=None,adobe=None,dry_run=False):
     if prior:os.replace(backup/key,dest[key])
    raise
  dest['data'].mkdir(parents=True,exist_ok=True)
- manifest={'version':'0.4.0','python':sys.executable,'paths':{k:str(v) for k,v in dest.items()},'profiles':[]}
+ manifest={'version':'0.4.1','python':sys.executable,'paths':{k:str(v) for k,v in dest.items()},'profiles':[]}
  for p in sorted(dest['profiles'].glob('*.xmp')):manifest['profiles'].append({'name':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
  (dest['data']/'安装记录.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
  return manifest

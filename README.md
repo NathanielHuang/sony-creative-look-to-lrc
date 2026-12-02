@@ -8,4 +8,4 @@ For your first setup, follow the [setup guide](GETTING_STARTED.md) and open the 
 
 The toolkit includes four profiles made from Sony α9 III samples. Two of them, Lucid Cyan and Urban Stroll, use FL3 as their base look. The plug-in tells them apart by the recipe settings recorded in each photo. For another Sony model, start with files from your own camera. [Test record](references/validation.json)
 
-Version 0.4.0. [Third-party credits](THIRD_PARTY.en.md)
+Version 0.4.1. [Third-party credits](THIRD_PARTY.en.md)

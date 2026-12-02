@@ -1,7 +1,7 @@
 return {
  LrSdkVersion=13.0, LrSdkMinimumVersion=13.0,
  LrToolkitIdentifier='local.sonylooks.creatorlooks', LrPluginName='SonyLooks创作者外观',
- VERSION={major=0,minor=3,revision=0},
+ VERSION={major=0,minor=4,revision=1},
  LrInitPlugin='AutoStart.lua',LrForceInitPlugin=true,
  LrEnablePlugin='AutoStart.lua',LrDisablePlugin='AutoStop.lua',LrShutdownPlugin='AutoStop.lua',
  LrLibraryMenuItems={

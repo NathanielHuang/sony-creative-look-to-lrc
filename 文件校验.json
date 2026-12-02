@@ -6,8 +6,8 @@
   },
   {
     "file": "GETTING_STARTED.md",
-    "bytes": 1385,
-    "sha256": "0a4cbb2a97135de88f2e842932556dc257ac4dd3d4b7c177fd364c18a3f9783e"
+    "bytes": 1564,
+    "sha256": "54641e0a27902145f3dbddcfc450c5899fcd757cc59a97d5b99b53978e1e3d86"
   },
   {
     "file": "LICENSE",
@@ -17,12 +17,12 @@
   {
     "file": "README.md",
     "bytes": 1024,
-    "sha256": "ffc5a92c8821a59f6178d02a9f7cf4576806364b2b78afbd86c19b29f909b1a9"
+    "sha256": "c66f904fde87d7a840efe3fa0dd51c306258e62bd8d35a7636f4ce66c8fdc63a"
   },
   {
     "file": "README.zh-CN.md",
     "bytes": 965,
-    "sha256": "daa43c3edcc16ebaf2af0438a19378597dc9fbe033292e297dd6f8022bfd2428"
+    "sha256": "c109acc14f27bd27bcdfc42ed76d26fa93be5541ef25788c7d5edb4655d4ce16"
   },
   {
     "file": "SKILL.md",
@@ -50,6 +50,11 @@
     "sha256": "9181a0f4d2ae9599162118c745cb921f97f0253a18f9e96aff06144999f5f022"
   },
   {
+    "file": "adapters/sony-ilce-9m3/profiles.json",
+    "bytes": 908,
+    "sha256": "b8cd759a7285ee653c290f0eccf0a8b8e1a66e28c23365fde6e0cb66f3d0d03a"
+  },
+  {
     "file": "adapters/sony-ilce-9m3/profiles/澄青.xmp",
     "bytes": 1891974,
     "sha256": "2ce30c5bb4e206559c98a1d5fd6266180ca566bd60e0be07813e99929d067273"
@@ -70,11 +75,6 @@
     "sha256": "36a121197684c7e2adbed812b65e59799c6646e8ce8ad0a8e0e1aa3e05383531"
   },
   {
-    "file": "adapters/sony-ilce-9m3/profiles.json",
-    "bytes": 908,
-    "sha256": "b8cd759a7285ee653c290f0eccf0a8b8e1a66e28c23365fde6e0cb66f3d0d03a"
-  },
-  {
     "file": "adapters/sony-ilce-9m3/recipes.json",
     "bytes": 785,
     "sha256": "b92f1a89926051171e9dd8b4d5e3b75c0c2088448059b3d3930e680fc52a1f3a"
@@ -91,13 +91,13 @@
   },
   {
     "file": "assets/project/SonyLooks.lrplugin/ApplyEngine.lua",
-    "bytes": 3536,
-    "sha256": "71f00fb964188ce0f116710e13e8b4c6b762a41a949afd1ef5d0fa6d9ac71c61"
+    "bytes": 4103,
+    "sha256": "4019b334315ab8204a9fba98a98853d6981621218948594e8a9eff81a4fcd5de"
   },
   {
     "file": "assets/project/SonyLooks.lrplugin/AutoStart.lua",
-    "bytes": 2688,
-    "sha256": "393482f74141bbdd86a43eb7abe3e6d6ef61d91b98c8360e5d7f067ac16dbc7d"
+    "bytes": 2764,
+    "sha256": "d089f7547c223a85857f2b0de6331bf0800013d751358a3f6399ce8f0a9bf5e5"
   },
   {
     "file": "assets/project/SonyLooks.lrplugin/AutoStop.lua",
@@ -117,12 +117,12 @@
   {
     "file": "assets/project/SonyLooks.lrplugin/Info.lua",
     "bytes": 593,
-    "sha256": "fe0791cae83eec35601a6259911c6b1e72fbc1f6618f968d366a9d59137cbde9"
+    "sha256": "26797cc987312a54bab5b53f7f9488fc1c957f6ec5f017bec36e170b01f68b44"
   },
   {
     "file": "assets/project/SonyLooks.lrplugin/Match.lua",
-    "bytes": 3416,
-    "sha256": "cd0b9e6f927fed37afc2d07b47c828185243b6f63583445772c712b01f291a0f"
+    "bytes": 3367,
+    "sha256": "f1a9a8cbcf82c5e096d15d835b2f79a2902651d2b1751942fa085c3a38ba2f04"
   },
   {
     "file": "assets/project/SonyLooks.lrplugin/Status.lua",
@@ -131,8 +131,8 @@
   },
   {
     "file": "assets/project/SonyLooks.lrplugin/Util.lua",
-    "bytes": 1527,
-    "sha256": "99a31fbfdcac0836621703954a90b2dec510caa0b9a894353292a1f08517b1e4"
+    "bytes": 2811,
+    "sha256": "450d74d5a6e43e4bad8e97dbb5af009b82b461b9ac8c7b66fa6e7c1631fd4f6f"
   },
   {
     "file": "assets/project/SonyLooks.lrplugin/core/base_profile.py",
@@ -141,8 +141,8 @@
   },
   {
     "file": "assets/project/SonyLooks.lrplugin/core/bridge.py",
-    "bytes": 2508,
-    "sha256": "c6c59674ba92ece045fcf6bb0ae70c01c8ea014636dccffc828c9e6089f110f1"
+    "bytes": 2536,
+    "sha256": "96bc316aaccea0fc51807c6ec46afdca864a4b67a7e7f330562ae320d9ed26e1"
   },
   {
     "file": "assets/project/SonyLooks.lrplugin/core/build_profiles.py",
@@ -366,8 +366,8 @@
   },
   {
     "file": "assets/project/install.py",
-    "bytes": 6576,
-    "sha256": "7f48f53b4ea94d36c1bd94fdf97844666afa5514354816042deea91ed76383e1"
+    "bytes": 7072,
+    "sha256": "c01dfcde81148e9933fe1c9a0abd61498bb5db5d096636d7efeb80f26bcc4b5c"
   },
   {
     "file": "assets/project/安装或修复.command",
@@ -376,13 +376,13 @@
   },
   {
     "file": "references/adaptation.en.md",
-    "bytes": 4170,
-    "sha256": "b6c3d8e25872edbef02ca5922568355838ae9b5ae5ac4110566113e0dcc9544a"
+    "bytes": 4210,
+    "sha256": "7c9840989ebd5c0cbfefec1bce7ee4be32e9b0e0d7f676e8f3602b0b90b4dc41"
   },
   {
     "file": "references/adaptation.md",
-    "bytes": 3622,
-    "sha256": "934b233ebf1ffaac596122a82cd23f59cf8ed072854c91410a4228eff71cce05"
+    "bytes": 3661,
+    "sha256": "b2a30947ad4ebca2f646b5ac775f2dbc23d012107d3d4408d1930b10c3842437"
   },
   {
     "file": "references/formats.en.md",
@@ -411,8 +411,8 @@
   },
   {
     "file": "scripts/assemble.py",
-    "bytes": 4105,
-    "sha256": "e0238f22ba5719e5b45764e691aa8d60d9949272729be8d5cd2274b7dee7d5ba"
+    "bytes": 4132,
+    "sha256": "919900f14d10c07f8234eedce14e437f79c190ef1890378bcde66d00bcea9230"
   },
   {
     "file": "scripts/common.py",
@@ -440,13 +440,23 @@
     "sha256": "69809fbb2eb879494b95483e4656053fd1d96851331719ec31fe94401e83fb8e"
   },
   {
+    "file": "tests/import_profiles.lua",
+    "bytes": 6578,
+    "sha256": "0e229fea9a000831b484bd73b9feb65893168f78ab3e75346d428001d780f0d9"
+  },
+  {
+    "file": "tests/import_watcher.lua",
+    "bytes": 2015,
+    "sha256": "78a2ecb3afcc906026b79585b1a3038af0d586dcce684b55b5456c3050d02050"
+  },
+  {
     "file": "tests/test_kit.py",
-    "bytes": 8363,
-    "sha256": "99c40845ce691fb6abad7a30b537748d01cf6336536f177de67ee65f69b8e997"
+    "bytes": 11025,
+    "sha256": "e3efcffbdf446d95e986a908f728aeb04c931d23cccf037a2bd1f71adae7589f"
   },
   {
     "file": "开始使用.md",
-    "bytes": 1146,
-    "sha256": "28f2ec828937ae32182a33aa3ac08c9c297de2e11f0cf776ce87ad27e81c520c"
+    "bytes": 1286,
+    "sha256": "0ead1093d2122288bab748728e91af556d0bdac22de3817b2cadf8c85b7627fd"
   }
 ]

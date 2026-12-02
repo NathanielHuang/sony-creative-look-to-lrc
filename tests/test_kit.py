@@ -73,6 +73,27 @@ class Kit(unittest.TestCase):
   self.assertEqual(identify(m,a,r),'light_seeker');m['model']='another camera';self.assertIsNone(identify(m,a,r))
   m['model']=a['model'];r['duplicate']=r['light_seeker']
   with self.assertRaises(ValueError):identify(m,a,r)
+ @unittest.skipUnless(shutil.which('lua'),'Lua interpreter required for Lightroom SDK replay')
+ def test_camera_settings_import(self):
+  self.replay_profiles('import')
+ @unittest.skipUnless(shutil.which('lua'),'Lua interpreter required for Lightroom SDK replay')
+ def test_profile_verification_and_rollback(self):
+  self.replay_profiles('verify')
+ @unittest.skipUnless(shutil.which('lua'),'Lua interpreter required for Lightroom SDK replay')
+ def test_virtual_copy_edits(self):
+  self.replay_profiles('copies')
+ @unittest.skipUnless(shutil.which('lua'),'Lua interpreter required for Lightroom SDK replay')
+ def test_import_watcher_retries(self):
+  subprocess.run(['lua',str(KIT/'tests/import_watcher.lua'),str(KIT/'assets/project/SonyLooks.lrplugin')],check=True)
+ def replay_profiles(self,mode):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);manifest=manifest_for(root,REF)
+   adapter=read(REF/'adapter.json')
+   sample(root/'standard.ARW',adapter,{'style':'Standard','values':[0,0,0,0,0,4,3,1]})
+   sample(root/'wrong_model.ARW',dict(adapter,model='OTHER'),read(REF/'recipes.json')['lucid_cyan'])
+   plugin=assemble(REF,root/'project',manifest)/'SonyLooks.lrplugin'
+   (root/'reports').mkdir()
+   subprocess.run(['lua',str(KIT/'tests/import_profiles.lua'),str(plugin),str(root),sys.executable,mode],check=True)
  def test_assembly_and_draft_guard(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td);m=manifest_for(root,REF);project=assemble(REF,root/'complete',m)
@@ -103,6 +124,40 @@ class Kit(unittest.TestCase):
    r=subprocess.run([sys.executable,'-B','-c',script,str(project),str(root/'home'),str(adobe)],capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stderr)
    synthetic_adobe(adobe,'Sony OTHER');r=subprocess.run([sys.executable,'-B',str(project/'install.py'),'--dry-run','--adobe-profile',str(adobe)],capture_output=True,text=True)
    self.assertNotEqual(r.returncode,0);self.assertIn('model mismatch',r.stderr)
+ @unittest.skipUnless(sys.platform=='darwin' or os.name=='nt','Installer targets macOS/Windows')
+ def test_repair_preserves_conflicting_profile(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);manifest=manifest_for(root,REF)
+   project=assemble(REF,root/'project',manifest)
+   adobe=root/'adobe.dcp';synthetic_adobe(adobe,'Sony ILCE-9M3')
+   script="""
+import json,sys
+from pathlib import Path
+from install import SOURCE,install,locations
+home,adobe=map(Path,sys.argv[1:])
+install(home=home,adobe=adobe)
+dest=locations(home)
+row=json.loads((SOURCE/'profiles.json').read_bytes())[0]
+installed=dest['profiles']/(row['name']+'.xmp')
+shipped=dest['plugin']/row['file']
+expected=shipped.read_bytes()
+older=expected.replace(row['uuid'].encode(),b'A'*32)
+assert older!=expected
+shipped.write_bytes(older)
+installed.write_bytes(older)
+install(home=home,adobe=adobe)
+assert installed.read_bytes()==expected
+installed.write_bytes(older)
+for dry_run in (True,False):
+ try:
+  install(home=home,adobe=adobe,dry_run=dry_run)
+ except FileExistsError:
+  pass
+ else:
+  raise AssertionError('Installer accepted an unrelated XMP with the same filename')
+assert installed.read_bytes()==older and shipped.read_bytes()==expected
+"""
+   subprocess.run([sys.executable,'-B','-c',script,str(root/'home'),str(adobe)],cwd=project,check=True)
  @unittest.skipUnless(os.environ.get('SONY_LOOK_SAMPLES'),'Optional original sample manifest')
  def test_real_camera_samples(self):
   manifest=Path(os.environ['SONY_LOOK_SAMPLES']);report=validate_samples(REF,manifest);self.assertEqual(report['metadata_result'],'passed')

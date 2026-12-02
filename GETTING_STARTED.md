@@ -18,6 +18,6 @@ The agent reads the base look and recipe settings from the original files. Once 
 
 ## Use your looks in Lightroom
 
-Import your ARWs as usual with **Develop Settings** set to **None**. Open Develop and check the applied profile. To match photos already in your catalog, select them and choose **Library → Plug-in Extras → 应用到选中照片** (Apply to Selected Photos). The plug-in menu is in Chinese.
+Set **Preferences → Presets → Raw Defaults** to **Camera Settings** and leave **Develop Settings** at **None** in the import dialog. The plug-in applies a registered recipe when it matches the ARW. Ordinary ST photos keep their camera profile. Open Develop and check the applied profile. To match photos already in your catalog, select them and choose **Library → Plug-in Extras → 应用到选中照片** (Apply to Selected Photos). The plug-in menu is in Chinese.
 
 Run your installer again after reinstalling Lightroom Classic. If you add a look, change cameras, or update the firmware, give the agent a fresh pair of sample photos.

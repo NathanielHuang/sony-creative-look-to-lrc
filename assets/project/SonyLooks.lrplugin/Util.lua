@@ -38,4 +38,28 @@ function U.shell(s)
  return "'"..s:gsub("'","'\\''").."'"
 end
 function U.command(s) return WIN_ENV and ('"'..s..'"') or s end
+
+-- Called under catalog write access after Lightroom has published the first write.
+function U.verifyProfile(photo,before,expected)
+ local current=photo:getDevelopSettings()
+ local look=current.Look or {}
+ if type(look)~='table' then return 'changed_during_matching',current end
+ local wanted=expected.Look
+ local sameLook=type(look.UUID)=='string' and look.UUID:upper()==wanted.UUID:upper()
+ local tableID=type(look.Parameters)=='table' and look.Parameters.RGBTable
+ local targetBase=current.CameraProfile==expected.CameraProfile
+ if targetBase and sameLook and type(tableID)=='string' and tableID:upper()==wanted.Parameters.RGBTable:upper() then
+  return 'applied',current
+ end
+
+ local originalBase=current.CameraProfile==before.CameraProfile
+ local originalLook=U.json(look)==U.json(before.Look or {})
+ if originalBase and originalLook then return 'profile_unavailable',current end
+ -- Undo a partial application only while the attempted or original profile is visible.
+ if (targetBase and (sameLook or originalLook or next(look)==nil)) or (originalBase and sameLook) then
+  photo:applyDevelopSettings({CameraProfile=before.CameraProfile,Look=before.Look or {}},'Restore previous profile')
+  return 'profile_unavailable',current
+ end
+ return 'changed_during_matching',current
+end
 return U
